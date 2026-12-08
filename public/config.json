@@ -1,0 +1,94 @@
+{
+  "app": {
+    "name": "Jobs",
+    "defaultView": "focus",
+    "views": [
+      "focus",
+      "board",
+      "timeline",
+      "clients",
+      "list"
+    ]
+  },
+  "brand": {
+    "name": "Selr AI",
+    "logo": "brand/logo.svg",
+    "logoHeight": 24,
+    "favicon": "brand/mark.svg",
+    "colors": {
+      "ground": "#FCFCFA",
+      "card": "#FFFFFA",
+      "fill": "#FAFAF7",
+      "ink": "#242424",
+      "muted": "#616161",
+      "line": "rgba(36, 36, 36, 0.09)",
+      "accent": "#6736E2",
+      "accentPress": "#5024C0",
+      "accentTint": "#EEE8FF",
+      "onAccent": "#FFFFFA",
+      "danger": "#C25D5D",
+      "dark": "#242424",
+      "onDark": "#FFFFFA"
+    },
+    "font": {
+      "family": "Manrope",
+      "file": "brand/fonts/Manrope-var.woff2",
+      "weights": "200 800",
+      "headingWeight": 585,
+      "bodyWeight": 600,
+      "tracking": "-0.03em",
+      "headingTracking": "-0.04em"
+    },
+    "radius": {
+      "field": 20,
+      "card": 30,
+      "pill": 40
+    },
+    "buttonDot": true
+  },
+  "jobs": {
+    "statuses": [
+      {
+        "id": "todo",
+        "label": "To do",
+        "group": "active"
+      },
+      {
+        "id": "in-progress",
+        "label": "In progress",
+        "group": "active"
+      },
+      {
+        "id": "waiting",
+        "label": "Waiting on client",
+        "group": "waiting"
+      },
+      {
+        "id": "on-hold",
+        "label": "On hold",
+        "group": "paused"
+      },
+      {
+        "id": "done",
+        "label": "Done",
+        "group": "done"
+      }
+    ],
+    "priorities": [
+      {
+        "id": "high",
+        "label": "High"
+      },
+      {
+        "id": "medium",
+        "label": "Medium"
+      },
+      {
+        "id": "low",
+        "label": "Low"
+      }
+    ],
+    "dueSoonDays": 7,
+    "quietDays": 14
+  }
+}

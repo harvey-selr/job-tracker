@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs</title>
+  <link rel="icon" id="favicon" href="brand/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" id="brand-link"><img id="brand-logo" alt="" hidden><span id="brand-name"></span></a>
+    <nav class="views" id="views" aria-label="Views"></nav>
+    <div class="top-actions">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Search" aria-label="Search jobs">
+      </label>
+      <button type="button" class="btn" id="new-job">New job</button>
+      <details class="more">
+        <summary class="icon-btn" aria-label="More">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </summary>
+        <div class="menu">
+          <button type="button" id="export-btn">Export jobs</button>
+          <button type="button" id="import-btn">Import jobs</button>
+          <button type="button" id="clear-sample-btn" hidden>Remove sample jobs</button>
+        </div>
+      </details>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1 class="headline" id="headline" aria-live="polite"></h1>
+      <div class="chips" id="chips" role="group" aria-label="Show only"></div>
+    </section>
+    <p class="banner" id="banner" role="status" hidden></p>
+    <section id="view" class="view"></section>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Job" hidden>
+    <form id="job-form" novalidate>
+      <div class="drawer-head">
+        <input name="title" class="title-input" required maxlength="200" placeholder="Job name" aria-label="Job name">
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="field-error" id="title-error" hidden>Give the job a name.</p>
+      <div class="drawer-body">
+        <div class="grid2">
+          <label class="field"><span>Client</span><input name="client" list="client-list" maxlength="200"></label>
+          <label class="field"><span>Owner</span><input name="owner" list="owner-list" maxlength="200"></label>
+          <label class="field"><span>Status</span><select name="status"></select></label>
+          <label class="field"><span>Priority</span><select name="priority"></select></label>
+          <label class="field"><span>Start</span><input type="date" name="startDate"></label>
+          <label class="field"><span>Due</span><input type="date" name="dueDate"></label>
+        </div>
+        <datalist id="client-list"></datalist>
+        <datalist id="owner-list"></datalist>
+
+        <div class="next-box">
+          <label class="field grow"><span>Next step</span><input name="nextStep" maxlength="500"></label>
+          <label class="field"><span>By</span><input type="date" name="nextStepDate"></label>
+        </div>
+
+        <section class="block">
+          <h3>Checklist <span class="muted" id="checklist-count"></span></h3>
+          <ul class="checklist" id="checklist"></ul>
+          <div class="add-row">
+            <input id="checklist-new" placeholder="Add a task" aria-label="New task" maxlength="500">
+            <button type="button" class="btn light small" id="checklist-add">Add</button>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>Updates</h3>
+          <div class="add-row">
+            <textarea id="update-new" rows="2" placeholder="What happened?" aria-label="New update" maxlength="2000"></textarea>
+            <button type="button" class="btn light small" id="update-add">Add</button>
+          </div>
+          <ol class="updates" id="updates"></ol>
+        </section>
+
+        <label class="field"><span>Notes</span><textarea name="notes" rows="3" maxlength="10000"></textarea></label>
+        <p class="meta muted" id="drawer-meta"></p>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="text-btn danger" id="delete-btn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn light" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
