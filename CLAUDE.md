@@ -8,7 +8,7 @@ Start it with `node server.mjs`, then open http://localhost:4173. Run the tests 
 
 | File | What it is |
 |---|---|
-| `public/config.json` | **Everything a person usually wants to change**: app name, which views show and in what order, brand (logo, colours, font, roundness), job statuses, priorities and the attention thresholds. |
+| `public/config.json` | **Everything a person usually wants to change**: app name (shown beside the logo and in the browser tab), which views show and in what order, brand (logo, colours, font, roundness), job statuses, priorities and the attention thresholds. |
 | `public/brand/` | Logo, favicon and font files that `config.json` points to. |
 | `public/views/*.js` | One file per page (Focus, Board, Timeline, Clients, List). Each draws the jobs it is given. See `public/views/README.md`. |
 | `public/app.js` | The core: loads config, applies the brand, loads the views, saves jobs, runs the job drawer. |

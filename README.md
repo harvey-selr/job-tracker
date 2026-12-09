@@ -42,7 +42,7 @@ Almost everything lives in **`public/config.json`**:
 
 ```jsonc
 {
-  "app":   { "name": "Jobs", "defaultView": "focus", "views": ["focus", "board", "timeline", "clients", "list"] },
+  "app":   { "name": "Delivery", "defaultView": "focus", "views": ["focus", "board", "timeline", "clients", "list"] },
   "brand": {
     "name": "Your Business", "logo": "brand/logo.svg",
     "colors": { "accent": "#0F766E", "ground": "#FAFAF9", "ink": "#1C1917", ... },
@@ -54,6 +54,7 @@ Almost everything lives in **`public/config.json`**:
 }
 ```
 
+- **Name**: `app.name` shows beside your logo and in the browser tab.
 - **Branding**: put your logo in `public/brand/`, then set the colours, font and roundness. Reload the page to see it.
 - **Statuses**: rename them or add your own (for example *Quoted* or *Invoiced*). Each one belongs to a group (`active`, `waiting`, `paused` or `done`) so the flags keep working. Restart the server after changing them.
 - **Pages**: each view is one file in `public/views/`. Add a file, list it in `app.views`, and it appears in the nav. See [public/views/README.md](public/views/README.md).

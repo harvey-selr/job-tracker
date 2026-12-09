@@ -59,6 +59,10 @@ export function applyBrand(config = {}) {
     name.hidden = false;
     name.textContent = brand.name || app.name || 'Jobs';
   }
+  // The app's own name sits beside the brand, unless it would just repeat it.
+  const appName = document.getElementById('app-name');
+  appName.textContent = app.name || '';
+  appName.hidden = !app.name || !brand.name || app.name === brand.name;
   if (brand.favicon) document.getElementById('favicon').href = brand.favicon;
   document.title = [app.name, brand.name].filter(Boolean).join(' · ') || 'Jobs';
 }
